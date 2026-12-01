@@ -1,0 +1,49 @@
+{% extends "directory/base.html" %}
+
+{% block title %}Students · Student Directory{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>Students</h1>
+  <a class="btn btn--primary" href="{% url 'directory:student_create' %}">Add student</a>
+</div>
+
+{% if students %}
+  <div class="card card--flush">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Courses</th>
+          <th class="th-actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for student in students %}
+          <tr>
+            <td><a class="row-link" href="{% url 'directory:student_detail' student.pk %}">{{ student.name }}</a></td>
+            <td>{{ student.email }}</td>
+            <td>
+              {% for course in student.courses.all %}
+                <a class="badge" href="{% url 'directory:course_detail' course.pk %}">{{ course.title }}</a>
+              {% empty %}
+                <span class="muted">—</span>
+              {% endfor %}
+            </td>
+            <td class="cell-actions">
+              <a class="btn btn--ghost" href="{% url 'directory:student_update' student.pk %}">Edit</a>
+              <a class="btn btn--danger-ghost" href="{% url 'directory:student_delete' student.pk %}">Delete</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="empty-state">
+    <p>No students yet.</p>
+    <a class="btn btn--primary" href="{% url 'directory:student_create' %}">Add the first student</a>
+  </div>
+{% endif %}
+{% endblock %}

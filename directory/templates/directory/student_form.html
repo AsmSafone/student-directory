@@ -1,0 +1,40 @@
+{% extends "directory/base.html" %}
+
+{% block title %}{{ verb }} {{ noun }} · Student Directory{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>{{ verb }} {{ noun }}</h1>
+</div>
+
+<div class="card card--narrow">
+  {% if form.non_field_errors %}
+    <div class="message message--error">
+      {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+    </div>
+  {% endif %}
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="field {% if field.errors %}field--error{% endif %}">
+        {{ field.label_tag }}
+        {{ field }}
+        {% for error in field.errors %}
+          <p class="field-error">{{ error }}</p>
+        {% endfor %}
+        {% if field.help_text %}<p class="hint">{{ field.help_text }}</p>{% endif %}
+      </div>
+    {% endfor %}
+
+    <div class="btn-row">
+      <button class="btn btn--primary" type="submit">Save</button>
+      <a class="btn btn--ghost" href="{{ cancel_url }}">Cancel</a>
+    </div>
+  </form>
+</div>
+
+{% if object %}
+  <p class="back-link"><a href="{{ cancel_url }}">&larr; Back to {{ noun }} page</a></p>
+{% endif %}
+{% endblock %}

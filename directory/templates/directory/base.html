@@ -1,0 +1,38 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Student Directory{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'directory/styles.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="{% url 'directory:student_list' %}">Student Directory</a>
+      <div class="nav-links">
+        <a href="{% url 'directory:student_list' %}">Students</a>
+        <a href="{% url 'directory:course_list' %}">Courses</a>
+        <a href="{% url 'admin:index' %}">Admin</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="message message--{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Student Directory · Full Stack Development Week 5.1 — Python Backend Foundations &amp; Django</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{% extends "directory/base.html" %}
+
+{% block title %}Delete course · Student Directory{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>Delete course</h1>
+</div>
+
+<div class="card card--narrow card--warning">
+  <p>Are you sure you want to delete <strong>{{ course.title }}</strong>?</p>
+  <p class="muted">
+    This action cannot be undone. Students currently enrolled in this
+    course will simply lose this enrolment.
+  </p>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="btn-row">
+      <button class="btn btn--danger" type="submit">Yes, delete course</button>
+      <a class="btn btn--ghost" href="{% url 'directory:course_detail' course.pk %}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

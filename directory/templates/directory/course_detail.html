@@ -1,0 +1,32 @@
+{% extends "directory/base.html" %}
+
+{% block title %}{{ course.title }} · Student Directory{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>{{ course.title }}</h1>
+  <div class="btn-row">
+    <a class="btn btn--ghost" href="{% url 'directory:course_update' course.pk %}">Edit</a>
+    <a class="btn btn--danger-ghost" href="{% url 'directory:course_delete' course.pk %}">Delete</a>
+  </div>
+</div>
+
+<div class="card">
+  <dl class="detail-grid">
+    <dt>Description</dt>
+    <dd>{% if course.description %}{{ course.description }}{% else %}<span class="muted">No description yet.</span>{% endif %}</dd>
+    <dt>Credits</dt>
+    <dd>{{ course.credits }}</dd>
+    <dt>Enrolled students</dt>
+    <dd>
+      {% for student in course.students.all %}
+        <a class="badge" href="{% url 'directory:student_detail' student.pk %}">{{ student.name }}</a>
+      {% empty %}
+        <span class="muted">No students enrolled yet.</span>
+      {% endfor %}
+    </dd>
+  </dl>
+</div>
+
+<p class="back-link"><a href="{% url 'directory:course_list' %}">&larr; Back to courses</a></p>
+{% endblock %}
