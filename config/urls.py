@@ -1,9 +1,0 @@
-"""Root URL configuration: the admin plus the directory app."""
-
-from django.contrib import admin
-from django.urls import include, path
-
-urlpatterns = [
-    path("admin/", admin.site.urls),
-    path("", include("directory.urls")),
-]
